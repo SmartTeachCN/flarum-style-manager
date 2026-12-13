@@ -1,0 +1,380 @@
+.StyleManager-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.StyleManager-import-modal {
+  @media @tablet-up {
+    width: calc(~"100% - 48px");
+    max-width: 740px;
+    margin: 36px auto;
+  }
+
+  .Modal-body {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+    gap: 12px;
+    padding: 20px 24px;
+  }
+
+  .Form-group, .helpText { margin: 0; }
+  .Select, .Select-input { width: 100%; }
+  .Modal-alert { overflow-wrap: anywhere; }
+
+  .StyleManager-import-warning {
+    padding: 10px 12px;
+    border-inline-start: 3px solid var(--alert-color);
+    background: var(--body-bg);
+    color: var(--text-color);
+  }
+
+  .StyleManager-import-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .StyleManager-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+
+    .Button { flex: none; margin: 0; background: var(--body-bg); }
+    input:focus-visible + .Button { outline: 2px solid var(--primary-color); }
+    input:disabled + .Button { opacity: .65; cursor: default; }
+    span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+
+  .StyleManager-import-confirm .Checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+
+    .Checkbox-display {
+      flex: 0 0 20px;
+      text-align: center;
+      line-height: 18px;
+      border: 1px solid var(--muted-color);
+      border-radius: var(--border-radius);
+      background: var(--body-bg);
+    }
+    &.off .icon { visibility: hidden; }
+    &:focus-within .Checkbox-display { outline: 2px solid var(--primary-color); }
+    &.disabled { opacity: .65; }
+  }
+
+  .StyleManager-import-preview {
+    min-height: 100px;
+    padding: 14px 16px;
+    border: 1px solid var(--control-bg-shaded);
+    border-radius: var(--border-radius);
+    background: var(--body-bg);
+    overflow: auto;
+    max-height: 38vh;
+
+    h4 { margin: 0 0 8px; }
+  }
+
+  .StyleManager-import-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--control-bg);
+    }
+  }
+
+  .StyleManager-import-position { color: var(--muted-color); font-variant-numeric: tabular-nums; }
+  .StyleManager-import-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .StyleManager-import-status { flex: none; color: var(--muted-color); }
+  .StyleManager-import-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media @phone {
+    .Modal-body { padding: 14px 12px; }
+    .StyleManager-import-fields { grid-template-columns: minmax(0, 1fr); }
+    .StyleManager-import-actions .Button { flex: 1; }
+  }
+}
+
+.StyleManager-list {
+  padding: 0;
+
+  > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    padding-block: 5px;
+
+    &.sortable-ghost > * {
+      visibility: hidden;
+    }
+  }
+
+  .StyleManager-info {
+    overflow-wrap: anywhere;
+    padding-inline-end: 10px;
+  }
+
+  .Checkbox--switch {
+    margin: 4px 0 0;
+  }
+}
+
+.StyleManager-modal {
+  .Modal-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  form, .Modal-body, .StyleManager-code {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .Modal-body {
+    padding: 14px 20px 0;
+    color: var(--text-color);
+    gap: 10px;
+  }
+
+  .Modal-alert {
+    max-height: 20vh;
+    text-align: start;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .StyleManager-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+    gap: 10px 16px;
+  }
+
+  .Form-group, .helpText {
+    margin: 0;
+  }
+
+  .Form-group > label {
+    margin-bottom: 5px;
+  }
+
+  .Select, .Select-input {
+    width: 100%;
+  }
+
+  .StyleManager-note {
+    grid-column: ~"1 / -1";
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--control-color);
+
+    label {
+      flex: none;
+      margin: 0;
+    }
+    input {
+      min-width: 0;
+      height: 32px;
+    }
+  }
+
+  .StyleManager-code {
+    border-radius: var(--border-radius);
+    background: var(--body-bg);
+
+    > .helpText {
+      padding: 8px 12px;
+    }
+  }
+
+  .StyleManager-toolbar, .StyleManager-tools, .Modal-footer {
+    display: flex;
+    align-items: center;
+  }
+
+  .StyleManager-toolbar {
+    padding: 2px 4px 2px 12px;
+    border-bottom: 1px solid var(--control-bg);
+
+    .helpText {
+      margin-inline-start: 10px;
+    }
+  }
+
+  .StyleManager-tools {
+    margin-inline-start: auto;
+  }
+
+  .Modal-footer {
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 0 12px;
+    color: var(--text-color);
+  }
+
+  @media @tablet-up {
+    width: calc(~"100% - 48px");
+    max-width: 1080px;
+    margin: 24px auto;
+
+    .Modal-content {
+      min-height: calc(~"100vh - 48px");
+      min-height: calc(~"100dvh - 48px");
+    }
+
+    .Modal-header {
+      padding: 16px 52px;
+    }
+  }
+
+  @media @phone {
+    .Modal-body {
+      padding: 12px 12px 0;
+    }
+    .StyleManager-fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .StyleManager-note label {
+      max-width: 45%;
+    }
+    .StyleManager-toolbar .helpText {
+      display: none;
+    }
+    .Modal-footer .Button {
+      padding-inline: 12px;
+    }
+    .Modal-footer .Checkbox--switch {
+      --left-pad: 58px;
+      text-align: start;
+    }
+  }
+
+  &--fullscreen {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+
+    .Modal-content {
+      border-radius: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .StyleManager-fields {
+      display: none;
+    }
+    .Modal-body {
+      padding: 0;
+    }
+    .Modal-footer, .Modal-body > .helpText {
+      padding-inline: 12px;
+    }
+  }
+}
+
+.StyleManager-editor {
+  flex: 1;
+  position: relative;
+  min-height: 240px;
+  font-size: 14px;
+
+  .cm-editor {
+    // Override CodeMirror's mandatory relative positioning so only the document scrolls.
+    position: absolute !important;
+    inset: 0;
+    color: var(--text-color);
+    caret-color: var(--text-color);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+
+    &.cm-focused {
+      outline: 2px solid var(--primary-color);
+      outline-offset: -2px;
+    }
+  }
+
+  .cm-scroller {
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    line-height: 1.6;
+  }
+
+  .cm-content {
+    padding-block: 8px;
+    caret-color: var(--text-color);
+  }
+  .cm-gutters, .cm-panels, .cm-tooltip, .cm-foldPlaceholder {
+    color: var(--code-color);
+    background: var(--code-bg);
+    border-color: var(--control-bg-shaded);
+  }
+  .cm-gutters {
+    color: var(--muted-color);
+  }
+  .cm-activeLine, .cm-activeLineGutter {
+    background: var(--control-bg);
+  }
+  .cm-activeLineGutter {
+    color: var(--text-color);
+  }
+  .cm-search {
+    padding-inline-end: 28px;
+
+    button[name="close"] {
+      color: var(--text-color);
+      width: 26px;
+      height: 26px;
+    }
+    .cm-textfield, .cm-button {
+      font-size: 12px;
+      background: var(--body-bg);
+      color: var(--text-color);
+      border-color: var(--control-bg-shaded);
+    }
+    .cm-button:hover, .cm-button:focus {
+      background: var(--control-bg);
+    }
+  }
+  .cm-tooltip-autocomplete > ul > li[aria-selected] {
+    background: var(--button-primary-bg);
+    color: var(--button-primary-color);
+  }
+  .cm-editor .cm-matchingBracket {
+    outline: 1px solid var(--primary-color);
+  }
+
+  .tok-comment { color: var(--muted-color); }
+  .tok-className, .tok-labelName, .tok-typeName { color: #934804; }
+  .tok-propertyName { color: #2265a1; }
+  .tok-string, .tok-number, .tok-literal, .tok-atom { color: #14745e; }
+  .tok-variableName, .tok-variableName2, .tok-keyword { color: #8642a5; }
+
+  & when (@config-dark-mode = true) {
+    .tok-className, .tok-labelName, .tok-typeName { color: #f4bd7b; }
+    .tok-propertyName { color: #90c7ff; }
+    .tok-string, .tok-number, .tok-literal, .tok-atom { color: #77d6b9; }
+    .tok-variableName, .tok-variableName2, .tok-keyword { color: #d6a2ff; }
+  }
+
+  @media @phone {
+    font-size: 16px;
+  }
+}

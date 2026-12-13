@@ -1,0 +1,174 @@
+smartteachcn-style-manager:
+  admin:
+    title: Style Manager
+    description: Edit, reorder and share CSS and Less styles for the forum and admin panel.
+    order: Stylesheet load order
+    order_help: Styles load from top to bottom. Drag a handle or use the menu to reorder. Changes save automatically.
+    empty: Create a style to start customizing your forum.
+    create: Add style
+    drag: Drag to reorder
+    enable_style: Enable “{name}”
+    edit: Edit “{name}”
+    more: More actions for “{name}”
+    edit_title: Edit style
+    up: Move up
+    down: Move down
+    delete: Delete style
+    confirm_delete: 'Delete “{name}” and its source code?'
+    name: Name
+    note: Admin note (optional)
+    target: Apply to
+    forum: Forum
+    admin: Admin panel
+    both: Forum and admin panel
+    source: CSS / Less
+    source_hint: Compiled separately
+    help: Compilation help
+    source_help: Each style compiles separately, even when disabled. Variables and mixins are local to this style. Use CSS variables such as var(--primary-color) for theme colors. File imports and data-uri() are unavailable.
+    undo: Undo
+    redo: Redo
+    search: Find and replace
+    fullscreen: Enter full screen
+    exit_fullscreen: Exit full screen
+    editor:
+      find: Find
+      replace_field: Replace
+      next: Next
+      previous: Previous
+      all: Select all
+      match_case: Match case
+      regexp: Regular expression
+      by_word: Whole words
+      replace: Replace
+      replace_all: Replace all
+      close: Close
+      go_to_line: Go to line
+      go: Go
+      current_match: Current match
+      on_line: On line
+      replaced_one: 'Replaced match on line {line}'
+      replaced_many: 'Replaced {count} matches'
+      fold: Fold line
+      unfold: Unfold line
+      folded_code: Folded code
+      folded_lines: Folded lines
+      unfolded_lines: Unfolded lines
+      to: to
+      completions: Completions
+      selection_deleted: Selection deleted
+    warning: This style can hide admin controls. To disable all managed styles, run
+    enabled: Enable this style
+    recovery: Emergency recovery
+    recovery_help: If a style blocks access to the admin panel, run this command in your Flarum directory and reload. Your source code is preserved.
+    saved: Styles saved.
+    retry: Retry
+    export_all: Export all styles
+    export_style: Export style
+    import_title: Import styles
+    import_help: Choose a Style Manager JSON file to check all styles, including disabled ones, before importing.
+    import_warning: Import only trusted styles. If a style hides admin controls, run
+    import_file: JSON file
+    choose_file: Choose file
+    no_file: No file selected
+    import_mode: Import mode
+    append: Append to current styles
+    replace: Replace all current styles
+    preserve_enabled: Preserve original enabled states
+    preserve_enabled_help: Leave this off to disable all incoming styles.
+    replace_warning: Replacing removes every current style and its source code. Export a backup first.
+    confirm_replace: I understand that all current styles will be replaced.
+    preview: Validated preview
+    preview_empty: The preview will show the new styles in load order.
+    preview_refresh: Refresh preview
+    import_summary: '{incoming} incoming · {total} total after import'
+    append_preview_help: '{count, plural, one {The first style will stay unchanged.} other {The first # styles will stay unchanged.}}'
+    import_empty: This file contains no styles. Replacing will clear the list. Appending will leave it unchanged.
+    enabled_status: Enabled
+    disabled_status: Disabled
+    import_apply: Import styles
+    import_read_error: Could not read the file as UTF-8 text. Choose a UTF-8 JSON export and try again.
+    cancel: Cancel
+  cli:
+    json: "Write machine-readable JSON."
+    id_help: "Persistent style ID."
+    all: "Apply to every style."
+    preview: "Preview without saving."
+    choose: "Specify either an ID or --all, not both."
+    required: "Specify a style ID or --all."
+    dry_run: "Dry run: no changes saved."
+    confirm: "This operation requires confirmation. Use --force in non-interactive mode."
+    cancel: "Cancelled; no styles changed."
+    local: "Use a local file path, or - for standard input/output."
+    list: "List managed styles in load order."
+    show: "Show a style including its complete source."
+    enable: "Enable one style, or all styles with --all."
+    disable: "Disable one style; without an ID, emergency-disable all styles without compiling."
+    delete: "Delete one style after confirmation."
+    delete_force: "Delete without prompting."
+    delete_preview: "Preview without saving or prompting."
+    move: "Move a style to a 1-based load position."
+    position_help: "New 1-based position."
+    invalid_position: "Position must be a positive 1-based integer."
+    validate: "Validate one or all styles, including disabled styles."
+    validate_id: "Persistent style ID; omitted means all styles."
+    validate_all: "Validate every style."
+    export: "Export portable JSON to stdout or a local file."
+    destination: "Destination file, or - for stdout."
+    export_id: "Export only this persistent style ID."
+    overwrite: "Overwrite an existing regular file."
+    regular: "Export destination must be a regular file, not a symlink or directory."
+    not_writable: "Export destination directory is not writable."
+    temp_file: "Cannot create an export file in the destination directory."
+    create_file: "Cannot create export file; check its directory and use --force to overwrite an existing file."
+    write: "Cannot write the complete export file."
+    flush: "Cannot flush the export file."
+    rename: "Cannot replace the export destination."
+    import: "Import portable JSON; append disabled styles by default."
+    source_file: "Source file, or - for stdin."
+    replace: "Replace the entire collection instead of appending."
+    preserve: "Keep the imported enabled flags instead of disabling all imported styles."
+    import_preview: "Validate and preview without saving."
+    replace_force: "Confirm replacement without a prompt."
+    stdin_force: "Replacing styles from stdin requires --force; confirmation cannot consume the JSON input."
+    replace_question: "Replace all managed styles?"
+    readable: "Import source must be a readable regular file."
+    open: "Cannot open the import file for reading."
+    read: "Cannot read the import JSON."
+    exported: "Exported styles to {file}"
+    delete_question: "Delete style {id}?"
+    validated: "Validated {count} styles."
+    id: "ID"
+    name: "Name"
+    note: "Note"
+    target: "Target"
+    position: "Position"
+    enabled: "Enabled"
+    source: "Source"
+    forum: Forum
+    admin: Admin panel
+    both: Forum and admin panel
+    yes_label: "yes"
+    no_label: "no"
+  api:
+    json: The file is not valid UTF-8 JSON.
+    format: Expected a smartteachcn-style-manager document with schemaVersion 1.
+    structure: Expected only format, schemaVersion and a styles array.
+    entry: 'Invalid style at position {position}. Supply exactly name, note, target, enabled (boolean) and source.'
+    options: Invalid import options. Choose append or replace and specify boolean flags.
+    confirmation: Confirm replacement of all existing styles before importing.
+    id: Unknown or duplicate style ID. Refresh the list and try again.
+    position: Choose a position between 1 and the number of styles.
+    migration_required: Style Manager storage is not initialized. Run php flarum migrate and reload this page.
+    invalid: Enter a name, a valid target and CSS or Less code for each style.
+    files: File imports and data-uri() are unavailable.
+    compilation: 'Could not compile “{name}”. {error}'
+    undefined_variable: 'Undefined Less variable {symbol}'
+    undefined_mixin: 'Undefined Less mixin {symbol}'
+    error_line: '{error} on line {line}'
+    error_location: '{error} on line {line}, column {column}'
+    missing_open: Missing opening delimiter
+    missing_close: Missing closing delimiter
+    unexpected: Unexpected input
+    unmatched: Unmatched delimiter
+    unescaped: Unescaped character
+    conflict: Styles have changed since this page was loaded. Copy any unsaved code and reload before editing.

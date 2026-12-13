@@ -1,0 +1,174 @@
+smartteachcn-style-manager:
+  admin:
+    title: 样式管理器
+    description: 编辑、排序和分享适用于论坛前台与管理后台的 CSS 和 Less 样式。
+    order: 样式加载顺序
+    order_help: 样式从上到下依次加载。拖动左侧手柄或使用更多菜单调整顺序。更改会自动保存。
+    empty: 添加第一份样式，自定义论坛外观。
+    create: 添加样式
+    drag: 拖动调整顺序
+    enable_style: 启用“{name}”
+    edit: 编辑“{name}”
+    more: “{name}”的更多操作
+    edit_title: 编辑样式
+    up: 上移
+    down: 下移
+    delete: 删除样式
+    confirm_delete: 确定删除“{name}”及其源码吗？
+    name: 名称
+    note: 管理员备注（选填）
+    target: 生效范围
+    forum: 论坛前台
+    admin: 管理后台
+    both: 前台和后台
+    source: CSS / Less 源码
+    source_hint: 单独编译
+    help: 编译说明
+    source_help: 每份样式单独编译，停用后也会检查。不同样式之间不共享 Less 变量或混入。主题颜色可使用 var(--primary-color) 等 CSS 变量。不支持文件导入和 data-uri()。
+    undo: 撤销
+    redo: 重做
+    search: 查找和替换
+    fullscreen: 全屏编辑
+    exit_fullscreen: 退出全屏
+    editor:
+      find: 查找
+      replace_field: 替换为
+      next: 下一处
+      previous: 上一处
+      all: 选择全部匹配项
+      match_case: 区分大小写
+      regexp: 正则表达式
+      by_word: 全词匹配
+      replace: 替换
+      replace_all: 全部替换
+      close: 关闭
+      go_to_line: 跳转到行
+      go: 跳转
+      current_match: 当前匹配项
+      on_line: 所在行号
+      replaced_one: '已替换第 {line} 行的匹配项'
+      replaced_many: '已替换 {count} 处匹配项'
+      fold: 折叠代码
+      unfold: 展开代码
+      folded_code: 已折叠的代码
+      folded_lines: 已折叠以下行
+      unfolded_lines: 已展开以下行
+      to: 至
+      completions: 自动补全建议
+      selection_deleted: 已删除选中内容
+    warning: 这份样式可能遮挡后台控件。如需紧急停用全部托管样式，请运行
+    enabled: 启用这份样式
+    recovery: 紧急恢复
+    recovery_help: 如果样式导致后台无法使用，请在 Flarum 根目录运行以下命令并刷新页面。所有托管样式都会停用，源码会保留。
+    saved: 样式已保存。
+    retry: 重试
+    export_all: 导出全部样式
+    export_style: 导出样式
+    import_title: 导入样式
+    import_help: 选择样式管理器导出的 JSON 文件，预览前会校验所有样式，包括已停用的样式。
+    import_warning: 请仅导入可信来源的样式。如果样式遮挡后台控件，请运行
+    import_file: JSON 文件
+    choose_file: 选择文件
+    no_file: 未选择文件
+    import_mode: 导入方式
+    append: 追加到现有样式之后
+    replace: 替换全部现有样式
+    preserve_enabled: 保留原始启用状态
+    preserve_enabled_help: 关闭时，所有新导入的样式都将停用。
+    replace_warning: 替换会删除全部现有样式及其源码。建议先导出备份。
+    confirm_replace: 我已知晓，全部现有样式将被替换。
+    preview: 校验结果预览
+    preview_empty: 选择 JSON 文件，预览导入样式及其最终加载顺序和启用状态。
+    preview_refresh: 刷新预览
+    import_summary: '即将导入 {incoming} 份样式，导入后共 {total} 份。'
+    append_preview_help: '前 {count} 份现有样式保持不变。'
+    import_empty: 文件中没有样式。替换会清空列表，追加则保持不变。
+    enabled_status: 已启用
+    disabled_status: 已停用
+    import_apply: 导入样式
+    import_read_error: 无法将文件读取为 UTF-8 文本。请选择 UTF-8 编码的 JSON 导出文件后重试。
+    cancel: 取消
+  cli:
+    json: "以机器可读的 JSON 格式输出。"
+    id_help: "样式的固定 ID。"
+    all: "应用于所有样式。"
+    preview: "仅预览，不保存。"
+    choose: "样式 ID 和 --all 只能指定一个。"
+    required: "请指定样式 ID 或 --all。"
+    dry_run: "仅预览，未保存任何更改。"
+    confirm: "此操作需要确认。非交互模式下请使用 --force。"
+    cancel: "已取消，所有样式均未更改。"
+    local: "请使用本地文件路径，或使用 - 表示标准输入或输出。"
+    list: "按加载顺序列出托管样式。"
+    show: "查看一份样式及其完整源码。"
+    enable: "启用一份样式，或使用 --all 启用所有样式。"
+    disable: "停用一份样式。省略 ID 时跳过编译，紧急停用全部样式。"
+    delete: "确认后删除一份样式。"
+    delete_force: "直接删除，不再询问。"
+    delete_preview: "仅预览，不保存也不询问。"
+    move: "将样式移动到指定加载位置，位置从 1 开始。"
+    position_help: "新的加载位置，从 1 开始。"
+    invalid_position: "加载位置必须是从 1 开始的正整数。"
+    validate: "校验一份或全部样式，包括已停用的样式。"
+    validate_id: "样式的固定 ID。省略时校验所有样式。"
+    validate_all: "校验所有样式。"
+    export: "将可迁移的 JSON 导出到标准输出或本地文件。"
+    destination: "目标文件，使用 - 表示标准输出。"
+    export_id: "仅导出指定 ID 的样式。"
+    overwrite: "覆盖已有的普通文件。"
+    regular: "导出目标必须是普通文件，不能是符号链接或目录。"
+    not_writable: "导出目标目录不可写。"
+    temp_file: "无法在目标目录创建导出文件。"
+    create_file: "无法创建导出文件。请检查目录，如需覆盖已有文件，请使用 --force。"
+    write: "无法完整写入导出文件。"
+    flush: "无法将导出文件的缓冲数据写入磁盘。"
+    rename: "无法替换导出目标文件。"
+    import: "导入 JSON，默认追加并停用导入的样式。"
+    source_file: "源文件，使用 - 表示标准输入。"
+    replace: "替换全部现有样式。"
+    preserve: "保留导入样式原有的启用状态。"
+    import_preview: "校验并预览，不保存。"
+    replace_force: "直接确认替换，不再询问。"
+    stdin_force: "从标准输入替换时必须使用 --force，以免确认提示占用 JSON 输入。"
+    replace_question: "确定替换全部托管样式吗？"
+    readable: "导入来源必须是可读的普通文件。"
+    open: "无法打开要读取的导入文件。"
+    read: "无法读取导入的 JSON 数据。"
+    exported: "样式已导出到 {file}"
+    delete_question: "确定删除样式 {id} 吗？"
+    validated: "已通过校验的样式数为 {count}。"
+    id: "ID"
+    name: "名称"
+    note: "备注"
+    target: "生效范围"
+    position: "加载位置"
+    enabled: "已启用"
+    source: "源码"
+    forum: 论坛前台
+    admin: 管理后台
+    both: 前台和后台
+    yes_label: "是"
+    no_label: "否"
+  api:
+    json: 文件不是有效的 UTF-8 JSON。
+    format: 需要使用 smartteachcn-style-manager 格式，schemaVersion 必须为 1。
+    structure: 交换文件只能包含 format、schemaVersion 和 styles 数组。
+    entry: 第 {position} 项样式无效。请提供且仅提供 name、note、target、enabled（布尔值）和 source。
+    options: 导入选项无效。请选择追加或替换，并使用布尔值指定选项。
+    confirmation: 替换全部现有样式前需要明确确认。
+    id: 样式 ID 不存在或重复。请刷新列表后重试。
+    position: 位置必须在 1 与样式总数之间。
+    migration_required: 样式管理器的数据库尚未初始化。请在论坛根目录执行 php flarum migrate，然后刷新此页。
+    invalid: 请为每份样式填写名称、有效的生效范围和 CSS 或 Less 代码。
+    files: 不支持文件导入和 data-uri()。
+    compilation: “{name}”编译失败。{error}
+    undefined_variable: '未定义 Less 变量 {symbol}'
+    undefined_mixin: '未定义 Less 混入 {symbol}'
+    error_line: '{error}，第 {line} 行'
+    error_location: '{error}，第 {line} 行，第 {column} 列'
+    missing_open: 缺少起始符号
+    missing_close: 缺少结束符号
+    unexpected: 语法错误，请检查此处的代码
+    unmatched: 符号未成对出现
+    unescaped: 字符未转义
+    conflict: 样式已被修改。请复制未保存的代码，刷新页面后重新编辑。

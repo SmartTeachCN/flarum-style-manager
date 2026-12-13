@@ -1,0 +1,110 @@
+{
+    "name": "smartteachcn/flarum-style-manager",
+    "description": "Edit, reorder and share CSS and Less styles for the forum and admin panel.",
+    "keywords": [
+        "flarum",
+        "css",
+        "less",
+        "theme",
+        "stylesheets"
+    ],
+    "homepage": "https://github.com/SmartTeachCN/flarum-style-manager",
+    "support": {
+        "issues": "https://github.com/SmartTeachCN/flarum-style-manager/issues",
+        "source": "https://github.com/SmartTeachCN/flarum-style-manager",
+        "docs": "https://github.com/SmartTeachCN/flarum-style-manager#readme"
+    },
+    "type": "flarum-extension",
+    "license": "MIT",
+    "require": {
+        "flarum/core": "^1.8.0",
+        "wikimedia/less.php": "^3.2"
+    },
+    "authors": [
+        {
+            "name": "SmartTeachCN",
+            "email": "dev@example.com",
+            "homepage": "https://github.com/SmartTeachCN",
+            "role": "Developer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "SmartTeachCN\\StyleManager\\": "src/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Style Manager",
+            "category": "theme",
+            "icon": {
+                "name": "fas fa-palette",
+                "backgroundColor": "#E8ECF3",
+                "color": "#4D698E"
+            }
+        },
+        "flarum-cli": {
+            "modules": {
+                "admin": true,
+                "forum": false,
+                "js": true,
+                "jsCommon": false,
+                "css": false,
+                "locale": true,
+                "gitConf": true,
+                "githubActions": true,
+                "prettier": true,
+                "typescript": true,
+                "bundlewatch": false,
+                "backendTesting": true,
+                "editorConfig": true,
+                "styleci": true
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-w9tt-7782-78jx": {
+                        "on-audit": false,
+                        "reason": "Flarum 1.x requires Flysystem 1.x. The fix is only available in Flysystem 3.35.3 and later."
+                    },
+                    "PKSA-f7y1-63y2-26n7": {
+                        "on-audit": false,
+                        "reason": "Flarum 1.x requires Carbon 2.x, which has no fix for long format strings."
+                    },
+                    "PKSA-4m8w-st5d-6d84": {
+                        "on-audit": false,
+                        "reason": "Flarum 1.x requires Carbon 2.x, which has no fix for long duration strings."
+                    }
+                }
+            }
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SmartTeachCN\\StyleManager\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:unit",
+            "@test:integration"
+        ],
+        "test:unit": "phpunit -c tests/phpunit.unit.xml",
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:unit": "Runs all unit tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once."
+    },
+    "require-dev": {
+        "flarum/testing": "^1.0.0"
+    }
+}
