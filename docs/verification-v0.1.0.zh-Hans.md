@@ -1,6 +1,6 @@
 # Style Manager v0.1.0 验证报告
 
-本地验证通过，可进入人工验收。版本尚未发布。真实站点 Less 迁移与 GitHub 托管环境中的 CI 仍待验证。
+本地功能验证和 GitHub Actions 均已通过。扩展支持 Flarum 1.8，最低支持 PHP 8.2。真实站点的 Less 迁移尚未验证。
 
 ## 环境和数据范围
 
@@ -21,8 +21,11 @@
 | 禁用及卸载 | 禁用扩展后不再加载样式，命令注销。重新启用后样式和 ID 保持不变。停用、回滚迁移并移除包后，表及迁移记录均已清除，论坛返回 HTTP 200。 |
 | 自动化 | `composer test:setup` 使用单独测试数据库。`composer test` 通过 17 个单元测试和 24 个集成测试，共 551 个断言。 |
 | 前端 | `npm ci --engine-strict`、`npm run format-check`、`npm run check-typings`、`npm run build` 通过。两个目录独立构建的 JS、源码映射和许可证逐字节一致。Webpack 报告 3 条体积相关警告，管理端 JS 约 529 KiB。 |
-| 依赖及 CI | `composer validate --strict`、锁文件安装预检及 `actionlint` 通过。保留 npm 锁文件，扩展自身的 Composer 锁文件按库项目约定不入库。PHP 7.3 无法解析当前允许的依赖组合，CI 使用 PHP 8.2 和 8.5。没有新增公告忽略项。 |
-| 归档 | 使用临时文件树按 `.gitattributes` 打包。包含 PHP、迁移、语言文件、Less、已构建的 JS、许可证、文档与截图，排除开发依赖、测试和前端工具链。两份 README 的 JSON 示例均通过 CLI 试导入。 |
+| 依赖 | `composer validate --strict`、锁文件安装预检及 `actionlint` 通过。保留 npm 锁文件，扩展自身的 Composer 锁文件按库项目约定不入库。最低支持版本与 CI 中的最低 PHP 版本一致。 |
+| GitHub Actions | 提交 `d18e906` 的 [PHP 工作流](https://github.com/SmartTeachCN/flarum-style-manager/actions/runs/49243368533) 和 [JS 工作流](https://github.com/SmartTeachCN/flarum-style-manager/actions/runs/49243368636) 全部通过。PHP 8.2 覆盖 MySQL 8.0（空前缀和 `flarum_`）和 MariaDB 10.11，PHP 8.5 覆盖 MySQL 8.4。 |
+| 归档 | JS 工作流核对了生产构建产物和 `git archive` 内容。归档包含已构建的 JS、许可证、文档与截图，排除开发依赖、测试和前端工具链。 |
+
+最终发布提交的 CI 记录和干净实例的分发包安装结果见 [v0.1.0 发布说明](https://github.com/SmartTeachCN/flarum-style-manager/releases/tag/v0.1.0)。
 
 ## 真实样式迁移待办
 
@@ -33,7 +36,6 @@
 ## 截图和人工验收
 
 - [英文样式列表](images/styles.png) · [中文编辑器](images/editor.png) · [中文导入预览](images/import.png)
-- 复核 [英文说明](../README.md)、[中文说明](../README.zh-Hans.md) 和 [首版发布说明](../CHANGELOG.md)。组织邮箱开通后替换 `dev@example.com`。
+- [英文安装说明](../README.md#installation) · [中文安装说明](../README.zh-Hans.md#安装) · [首版变更记录](../CHANGELOG.md)。Composer 的支持邮箱为 `dev@smart-teach.cn`。
 - 扩展禁用时，Flarum 会显示 Composer 中的英文标题和描述。少数 Less.php 底层诊断及 Symfony 通用命令参数使用上游原文。未验证 Flarum 2。
 - 原本地论坛的 Flarum 核心 `xslt-polyfill` 资源返回 404。隔离副本运行 `php flarum assets:publish` 后返回 200。原论坛未重新发布核心资源。
-- 在拟发布提交上检查 GitHub Actions 全部任务，尤其是 MariaDB、MySQL 8.0 和表前缀组合。确认构建文件与截图纳入提交后，再由维护者决定何时打标签、创建 Release 和发布至 Packagist。

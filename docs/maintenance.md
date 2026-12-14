@@ -29,14 +29,8 @@ Custom CSS in **Appearance** and styles from other extensions stay active.
 ## Upgrade
 
 Export a [JSON backup](format.md#export-styles) and back up the forum database
-before updating. For a [source installation](../README.md#installation), update
-the local source directory first. If you used the README layout, run this from the forum root.
-
-```sh
-git -C ../flarum-style-manager pull --ff-only
-```
-
-Then update the package, run migrations and clear the cache.
+before updating. If you use a local development copy, [switch to a release](#switch-to-a-release).
+For a released version, update the package, run migrations and clear the cache.
 
 ```sh
 composer update smartteachcn/flarum-style-manager --with-dependencies
@@ -53,18 +47,17 @@ columns are missing. The extension can stay enabled throughout the upgrade.
 
 ## Switch to a release
 
-Once `v0.1.0` is available through Composer, you can switch from the development
-copy. Remove the local repository entry added during installation first.
+Back up your styles and database. If you used the original local `path` repository,
+replace it with the GitHub repository so Composer can resolve the release tag.
+If the package is on Packagist, you can run `composer config --unset repositories.style-manager`
+in place of the first command.
 
 ```sh
-composer config --unset repositories.style-manager
+composer config repositories.style-manager vcs https://github.com/SmartTeachCN/flarum-style-manager
 composer require smartteachcn/flarum-style-manager:"^0.1.0"
 php flarum migrate
 php flarum cache:clear
 ```
-
-For a fresh install after release, start with the `composer require` command above,
-then run `php flarum extension:enable smartteachcn-style-manager` and `php flarum cache:clear`.
 
 ## Disable the extension temporarily
 
@@ -103,7 +96,7 @@ composer remove smartteachcn/flarum-style-manager
 php flarum cache:clear
 ```
 
-For a source installation, remove the local repository entry as well.
+If you added a repository for Style Manager, remove that entry as well.
 
 ```sh
 composer config --unset repositories.style-manager

@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 · First public test (unreleased)
+## v0.1.0 · First public test
 
 Style Manager lets Flarum 1.8 administrators split a stylesheet into named CSS or Less entries, reorder them and control where they load. This is the first public test version. Start on a test forum and keep a backup of your original styles.
 
@@ -15,7 +15,7 @@ Style Manager lets Flarum 1.8 administrators split a stylesheet into named CSS o
 
 ### Installation and testing
 
-Follow the [English guide](README.md) or [简体中文指南](README.zh-Hans.md). For an existing development installation, export a backup before updating, then run `php flarum migrate` and `php flarum cache:clear` in the forum root.
+Requires Flarum 1.8 and PHP 8.2 or later. Follow the [English guide](README.md) or [简体中文指南](README.zh-Hans.md). For an existing development installation, export a backup before updating, then run `php flarum migrate` and `php flarum cache:clear` in the forum root.
 
 Please test editing, reordering, scope changes and a JSON round trip. When reporting an issue, include the Flarum and PHP versions, the selected language, and a minimal example with private information removed.
 

@@ -17,25 +17,27 @@ and you can switch it off, share it or move it to another forum on its own.
 
 ## Installation
 
-Style Manager supports **Flarum 1.8** (`flarum/core ^1.8.0`) and uses the same PHP
-and database requirements as Flarum. Flarum 2.x is not supported.
-The first public test release, `v0.1.0`, is in preparation. Install from source for now.
+Style Manager requires **Flarum 1.8** (`flarum/core ^1.8.0`) and **PHP 8.2 or later**.
+The database requirements are the same as Flarum 1.8. Flarum 2.x is unsupported.
 
-Back up your forum before trying the extension. Start in the **Flarum root**, the
-directory containing `flarum` and `composer.json`. This example puts the source
-next to your forum directory.
+`v0.1.0` is the first public test release. Back up your forum first. Run the
+commands below in the **Flarum root**, where `flarum` and `composer.json` live.
+If you installed a local development copy, [switch to a release](docs/maintenance.md#switch-to-a-release) instead.
+
+If the package is unavailable on Packagist, register the GitHub repository once
+so Composer can find the release tags.
 
 ```sh
-git clone https://github.com/SmartTeachCN/flarum-style-manager.git ../flarum-style-manager
-composer config repositories.style-manager path ../flarum-style-manager
-composer require smartteachcn/flarum-style-manager:@dev
+composer config repositories.style-manager vcs https://github.com/SmartTeachCN/flarum-style-manager
+```
+
+Install the latest compatible `0.1.x` release and enable the extension.
+
+```sh
+composer require smartteachcn/flarum-style-manager:"^0.1.0"
 php flarum extension:enable smartteachcn-style-manager
 php flarum cache:clear
 ```
-
-Composer installs Less.php and may link the source directory into `vendor`.
-Keep that directory in place. If you already have the source, skip `git clone`
-and point `composer config` at the directory containing the extension's `composer.json`.
 
 ## Quick start
 

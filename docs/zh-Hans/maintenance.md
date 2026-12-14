@@ -27,13 +27,7 @@ php flarum style-manager:disable
 ## 升级
 
 升级前先[导出样式](format.md#导出样式)，并备份论坛数据库。
-如果采用[本地源码安装](../../README.zh-Hans.md#安装)，请先更新本地源码目录。沿用安装示例中的目录结构时，可以在论坛根目录执行以下命令。
-
-```sh
-git -C ../flarum-style-manager pull --ff-only
-```
-
-接着更新软件包，执行数据库迁移并清理缓存。
+如果使用本地开发版，请先[切换到发布版](#切换到发布版)。已安装发布版的论坛可直接更新软件包，执行数据库迁移并清理缓存。
 
 ```sh
 composer update smartteachcn/flarum-style-manager --with-dependencies
@@ -48,18 +42,15 @@ Composer 会按论坛 `composer.json` 中的版本约束更新。如果目标版
 
 ## 切换到发布版
 
-等 `v0.1.0` 发布并可通过 Composer 安装后，可从本地源码切换到发布版。
-先移除安装时添加的本地仓库配置，再更新软件包。
+先备份样式和数据库。如果之前配置了本地 `path` 仓库，请将它改为 GitHub 仓库，让 Composer 读取发布标签。
+如果 Packagist 已收录此包，可将第一条命令改为 `composer config --unset repositories.style-manager`。
 
 ```sh
-composer config --unset repositories.style-manager
+composer config repositories.style-manager vcs https://github.com/SmartTeachCN/flarum-style-manager
 composer require smartteachcn/flarum-style-manager:"^0.1.0"
 php flarum migrate
 php flarum cache:clear
 ```
-
-发布后首次安装时，只需执行上面的 `composer require` 命令，再依次执行
-`php flarum extension:enable smartteachcn-style-manager` 和 `php flarum cache:clear`。
 
 ## 临时停用扩展
 
@@ -95,7 +86,7 @@ composer remove smartteachcn/flarum-style-manager
 php flarum cache:clear
 ```
 
-如果使用本地源码安装，还可以移除安装时添加的仓库配置。
+如果曾为样式管理器单独配置仓库，还可以移除该配置。
 
 ```sh
 composer config --unset repositories.style-manager

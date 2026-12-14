@@ -18,22 +18,24 @@ Flarum 的自定义 CSS 集中在一个编辑框里。讨论列表的间距、�
 
 ## 安装
 
-目前支持 **Flarum 1.8**（`flarum/core ^1.8.0`），暂未适配 Flarum 2.x。PHP 和数据库要求与 Flarum 1.8 相同。
-首个公开测试版 `v0.1.0` 正在筹备中，现阶段可通过本地源码安装。
+需要 **Flarum 1.8**（`flarum/core ^1.8.0`）和 **PHP 8.2 或更高版本**。数据库要求与 Flarum 1.8 相同，暂不支持 Flarum 2.x。
 
-试用前请先备份论坛。以下命令在 **Flarum 根目录**（包含 `flarum` 和 `composer.json` 的目录）执行，
-扩展源码会下载到与论坛目录同级的 `flarum-style-manager` 目录。
+`v0.1.0` 是首个公开测试版。试用前请先备份论坛。以下命令均在 **Flarum 根目录**（包含 `flarum` 和 `composer.json` 的目录）执行。
+如已安装本地开发版，请按维护指南[切换到发布版](docs/zh-Hans/maintenance.md#切换到发布版)。
+
+如果 Packagist 尚未收录此包，先执行一次以下命令，让 Composer 从 GitHub 读取发布标签。
 
 ```sh
-git clone https://github.com/SmartTeachCN/flarum-style-manager.git ../flarum-style-manager
-composer config repositories.style-manager path ../flarum-style-manager
-composer require smartteachcn/flarum-style-manager:@dev
+composer config repositories.style-manager vcs https://github.com/SmartTeachCN/flarum-style-manager
+```
+
+安装最新的 `0.1.x` 兼容版本并启用扩展。
+
+```sh
+composer require smartteachcn/flarum-style-manager:"^0.1.0"
 php flarum extension:enable smartteachcn-style-manager
 php flarum cache:clear
 ```
-
-Composer 会自动安装 Less.php，也可能在 `vendor` 下创建指向源码目录的符号链接，请保留本地源码目录。
-如果已有源码，可跳过 `git clone`，将 `composer config` 中的路径改为扩展的 `composer.json` 所在目录。
 
 ## 快速入门
 
