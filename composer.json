@@ -10,6 +10,7 @@
     ],
     "homepage": "https://github.com/SmartTeachCN/flarum-style-manager",
     "support": {
+        "email": "dev@smart-teach.cn",
         "issues": "https://github.com/SmartTeachCN/flarum-style-manager/issues",
         "source": "https://github.com/SmartTeachCN/flarum-style-manager",
         "docs": "https://github.com/SmartTeachCN/flarum-style-manager#readme"
@@ -23,8 +24,12 @@
     "authors": [
         {
             "name": "SmartTeachCN",
-            "email": "dev@example.com",
             "homepage": "https://github.com/SmartTeachCN",
+            "role": "Maintainer"
+        },
+        {
+            "name": "unDefFtr",
+            "homepage": "https://github.com/unDefFtr",
             "role": "Developer"
         }
     ],
