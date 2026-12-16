@@ -24,7 +24,7 @@ smartteachcn-style-manager:
     source: CSS / Less
     source_hint: Compiled separately
     help: Compilation help
-    source_help: Each style compiles separately, even when disabled. Variables and mixins are local to this style. Use CSS variables such as var(--primary-color) for theme colors. File imports and data-uri() are unavailable.
+    source_help: Each style compiles separately, even when disabled. Variables and mixins are local to this style. Use CSS variables such as var(--primary-color) for theme colors. File imports, data-uri() and image file metadata functions are unavailable.
     undo: Undo
     redo: Redo
     search: Find and replace
@@ -160,7 +160,7 @@ smartteachcn-style-manager:
     position: Choose a position between 1 and the number of styles.
     migration_required: Style Manager storage is not initialized. Run php flarum migrate and reload this page.
     invalid: Enter a name, a valid target and CSS or Less code for each style.
-    files: File imports and data-uri() are unavailable.
+    files: File imports, data-uri() and image file metadata functions are unavailable.
     compilation: 'Could not compile “{name}”. {error}'
     undefined_variable: 'Undefined Less variable {symbol}'
     undefined_mixin: 'Undefined Less mixin {symbol}'

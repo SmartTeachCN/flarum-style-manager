@@ -5,7 +5,6 @@ namespace SmartTeachCN\StyleManager;
 use Flarum\Foundation\ValidationException;
 use Less_Exception_Chunk;
 use Less_Exception_Compiler;
-use Less_Parser;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
@@ -33,11 +32,10 @@ class StyleCompiler
             }
 
             try {
-                $parser = new Less_Parser([
+                $parser = new RestrictedLessParser($this->translator->trans('smartteachcn-style-manager.api.files'), [
                     'compress' => true,
-                    'import_callback' => function () {
-                        throw new \InvalidArgumentException($this->translator->trans('smartteachcn-style-manager.api.files'));
-                    },
+                    // Less 5 defaults to parens-division; retain the 1.x/Less 3 source semantics.
+                    'math' => 'always',
                 ]);
                 $parser->parse($style['source']);
                 $css = $parser->getCss();
@@ -46,7 +44,7 @@ class StyleCompiler
                     '{name}' => $style['name'],
                     '{error}' => $this->diagnostic($error, $style['source']),
                 ]);
-                // Flarum 1.x runs decodeURI on API error details, including CSS percentages.
+                // Core runs decodeURI on API error details, including CSS percentages.
                 throw new ValidationException(['source' => str_replace('%', '%25', $message)]);
             }
 

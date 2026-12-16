@@ -3,7 +3,8 @@ import { openSearchPanel } from '@codemirror/search';
 import { EditorView } from '@codemirror/view';
 import app from 'flarum/admin/app';
 import Button from 'flarum/common/components/Button';
-import Modal, { IInternalModalAttrs } from 'flarum/common/components/Modal';
+import FormModal from 'flarum/common/components/FormModal';
+import type { IInternalModalAttrs } from 'flarum/common/components/Modal';
 import Select from 'flarum/common/components/Select';
 import Switch from 'flarum/common/components/Switch';
 import Tooltip from 'flarum/common/components/Tooltip';
@@ -27,7 +28,7 @@ interface EditAttrs extends IInternalModalAttrs {
   save: (draft: Style, onerror: (error: RequestError) => void) => Promise<boolean>;
 }
 
-export default class EditStyleModal extends Modal<EditAttrs> {
+export default class EditStyleModal extends FormModal<EditAttrs> {
   private draft!: Style;
   private editor?: EditorView;
   private hasCode = false;
@@ -83,13 +84,18 @@ export default class EditStyleModal extends Modal<EditAttrs> {
           className="StyleManager-code"
           onkeydown={(event: KeyboardEvent & { redraw: boolean }) => {
             event.redraw = false;
-            if (event.key === 'Escape' && this.fullscreen && !event.defaultPrevented) {
-              this.toggleFullscreen();
-              event.redraw = true;
+            if (event.key === 'Escape') {
+              const handledByEditor = event.defaultPrevented;
+              // Core 2 uses CloseWatcher: cancelling keyup propagation alone cannot stop dismissal.
+              event.preventDefault();
+              if (this.fullscreen && !handledByEditor) {
+                this.toggleFullscreen();
+                event.redraw = true;
+              }
             }
           }}
           onkeyup={(event: KeyboardEvent & { redraw: boolean }) => {
-            // Flarum dismisses on keyup, after CodeMirror handles Escape on keydown.
+            // Retain the same behavior in browsers using Core's keyup fallback.
             event.redraw = false;
             if (event.key === 'Escape') event.stopPropagation();
           }}

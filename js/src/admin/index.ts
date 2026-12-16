@@ -8,5 +8,5 @@ app.initializers.add(id, () => {
   const extension = app.data.extensions[id];
   extension.extra['flarum-extension'].title = text('title');
   extension.description = text('description');
-  app.extensionData.for(id).registerPage(StylesPage);
+  app.registry.for(id).registerPage(StylesPage);
 });

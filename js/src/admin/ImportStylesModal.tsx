@@ -2,7 +2,8 @@ import app from 'flarum/admin/app';
 import Button from 'flarum/common/components/Button';
 import Checkbox from 'flarum/common/components/Checkbox';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
-import Modal, { IInternalModalAttrs } from 'flarum/common/components/Modal';
+import FormModal from 'flarum/common/components/FormModal';
+import type { IInternalModalAttrs } from 'flarum/common/components/Modal';
 import Select from 'flarum/common/components/Select';
 import Switch from 'flarum/common/components/Switch';
 import type RequestError from 'flarum/common/utils/RequestError';
@@ -17,7 +18,7 @@ interface ImportAttrs extends IInternalModalAttrs {
 
 type ImportMode = 'append' | 'replace';
 
-export default class ImportStylesModal extends Modal<ImportAttrs> {
+export default class ImportStylesModal extends FormModal<ImportAttrs> {
   private document?: string;
   private filename?: string;
   private mode: ImportMode = 'append';

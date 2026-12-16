@@ -24,7 +24,7 @@ smartteachcn-style-manager:
     source: CSS / Less 源码
     source_hint: 单独编译
     help: 编译说明
-    source_help: 每份样式单独编译，停用后也会检查。不同样式之间不共享 Less 变量或混入。主题颜色可使用 var(--primary-color) 等 CSS 变量。不支持文件导入和 data-uri()。
+    source_help: 每份样式单独编译，停用后也会检查。不同样式之间不共享 Less 变量或混入。主题颜色可使用 var(--primary-color) 等 CSS 变量。不支持文件导入、data-uri() 和读取图片文件尺寸的函数。
     undo: 撤销
     redo: 重做
     search: 查找和替换
@@ -160,7 +160,7 @@ smartteachcn-style-manager:
     position: 位置必须在 1 与样式总数之间。
     migration_required: 样式管理器的数据库尚未初始化。请在论坛根目录执行 php flarum migrate，然后刷新此页。
     invalid: 请为每份样式填写名称、有效的生效范围和 CSS 或 Less 代码。
-    files: 不支持文件导入和 data-uri()。
+    files: 不支持文件导入、data-uri() 和读取图片文件尺寸的函数。
     compilation: “{name}”编译失败。{error}
     undefined_variable: '未定义 Less 变量 {symbol}'
     undefined_mixin: '未定义 Less 混入 {symbol}'

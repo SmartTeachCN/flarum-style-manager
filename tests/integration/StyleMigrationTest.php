@@ -33,7 +33,7 @@ class StyleMigrationTest extends ConsoleTestCase
                 $this->enabled = $enabled;
             }
 
-            public function extend(Container $container, Extension $extension = null)
+            public function extend(Container $container, ?Extension $extension = null): void
             {
                 $manager = $container->make(ExtensionManagerIncludeCurrent::class, ['enabledIds' => [StyleMigrationTest::ID]]);
                 $container->instance(ExtensionManager::class, $manager);

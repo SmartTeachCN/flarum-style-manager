@@ -3,6 +3,7 @@
 namespace SmartTeachCN\StyleManager\Tests\unit;
 
 use Flarum\Foundation\ValidationException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use SmartTeachCN\StyleManager\StyleExchange;
 use Symfony\Component\Translation\Translator;
@@ -29,7 +30,7 @@ class StyleExchangeTest extends TestCase
         $this->assertSame([array_replace(self::STYLE, ['enabled' => false]), $disabled], $exchange->decode($json, false));
     }
 
-    /** @dataProvider invalidDocuments */
+    #[DataProvider('invalidDocuments')]
     public function test_rejects_malformed_and_nonportable_data_before_applying_defaults(string $json): void
     {
         $this->expectException(ValidationException::class);

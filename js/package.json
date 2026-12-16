@@ -1,7 +1,7 @@
 {
     "name": "@smartteachcn/flarum-style-manager",
     "private": true,
-    "version": "0.1.0",
+    "version": "0.2.0",
     "devDependencies": {
         "@codemirror/autocomplete": "^6.20.4",
         "@codemirror/commands": "^6.11.2",
@@ -13,8 +13,8 @@
         "@flarum/prettier-config": "^1.0.0",
         "@lezer/highlight": "^1.2.5",
         "@types/sortablejs": "^1.15.9",
-        "flarum-tsconfig": "^1.0.2",
-        "flarum-webpack-config": "^2.0.0",
+        "flarum-tsconfig": "2.0.0",
+        "flarum-webpack-config": "3.0.4",
         "prettier": "^2.5.1",
         "sortablejs": "^1.15.7",
         "typescript": "^4.5.4",

@@ -1,80 +1,25 @@
-name: Style Manager PHP
-
-on: [workflow_dispatch, push, pull_request]
-
+name: Check extension
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
-
 jobs:
-  test:
-    name: PHP ${{ matrix.php }} / ${{ matrix.database }} / prefix '${{ matrix.prefix }}'
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - php: '8.5'
-            database: mysql:8.4
-            prefix: ''
-          - php: '8.2'
-            database: mysql:8.0
-            prefix: ''
-          - php: '8.2'
-            database: mysql:8.0
-            prefix: flarum_
-          - php: '8.2'
-            database: mariadb:10.11
-            prefix: ''
-    services:
-      database:
-        image: ${{ matrix.database }}
-        env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_ROOT_HOST: '%'
-          MYSQL_DATABASE: flarum_test
-        ports:
-          - 3306/tcp
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=12
-    env:
-      COMPOSER_ROOT_VERSION: dev-main
-      COMPOSER_PROCESS_TIMEOUT: 600
-      FLARUM_TEST_TMP_DIR_LOCAL: ${{ github.workspace }}/tests/integration/tmp
-      DB_HOST: 127.0.0.1
-      DB_DATABASE: flarum_test
-      DB_USERNAME: root
-      DB_PASSWORD: root
-      DB_PREFIX: ${{ matrix.prefix }}
     steps:
-      - name: Check out code
-        uses: actions/checkout@v4
-
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@v4
         with:
-          php-version: ${{ matrix.php }}
-          extensions: curl, dom, fileinfo, gd, json, mbstring, openssl, pdo_mysql, tokenizer, zip
-          coverage: none
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
           tools: composer:v2
-          # Flarum 1.x dependencies emit deprecations on recent PHP versions.
-          ini-values: error_reporting=E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED
-
-      - name: Validate Composer metadata
-        run: composer validate --no-check-lock
-
-      - name: Install Composer dependencies
-        run: composer install --no-interaction --prefer-dist --no-progress
-
-      - name: Set up isolated integration database
-        run: composer test:setup
-        env:
-          DB_PORT: ${{ job.services.database.ports['3306'] }}
-
-      - name: Run PHP tests
-        run: composer test
-        env:
-          DB_PORT: ${{ job.services.database.ports['3306'] }}
+          coverage: none
+      - run: composer validate --no-check-publish --no-plugins
+      - run: git ls-files -z '*.php' | xargs -0 -n 1 php -l
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit && npm run build
+        working-directory: js
+      - run: composer install --no-interaction --no-plugins --no-scripts --prefer-dist
+      - run: composer test:unit

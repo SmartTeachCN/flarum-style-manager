@@ -35,7 +35,7 @@ abstract class StyleCommand extends AbstractCommand
         $this->addOption('json', null, InputOption::VALUE_NONE, $this->trans('json'));
     }
 
-    final protected function fire()
+    final protected function fire(): int
     {
         try {
             $this->runStyles();

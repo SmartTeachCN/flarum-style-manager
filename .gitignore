@@ -1,5 +1,4 @@
 /vendor
-composer.lock
 composer.phar
 
 .DS_Store
@@ -9,3 +8,5 @@ tests/.phpunit.result.cache
 .vagrant
 .idea/
 .vscode
+
+/js/dist/

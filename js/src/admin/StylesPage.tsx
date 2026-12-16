@@ -4,7 +4,7 @@ import Button from 'flarum/common/components/Button';
 import Dropdown from 'flarum/common/components/Dropdown';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import Switch from 'flarum/common/components/Switch';
-import icon from 'flarum/common/helpers/icon';
+import Icon from 'flarum/common/components/Icon';
 import type RequestError from 'flarum/common/utils/RequestError';
 import type Mithril from 'mithril';
 import Sortable from 'sortablejs';
@@ -106,7 +106,7 @@ export default class StylesPage extends ExtensionPage {
     return (
       <li>
         <span className="StyleManager-handle Button Button--link Button--icon" title={text('drag')}>
-          {icon('fas fa-grip-vertical', { className: 'Button-icon' })}
+          <Icon name="fas fa-grip-vertical" className="Button-icon" />
         </span>
         <div className="StyleManager-info">
           <strong>{style.name}</strong>

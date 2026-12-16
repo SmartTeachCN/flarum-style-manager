@@ -367,7 +367,7 @@
   .tok-string, .tok-number, .tok-literal, .tok-atom { color: #14745e; }
   .tok-variableName, .tok-variableName2, .tok-keyword { color: #8642a5; }
 
-  & when (@config-dark-mode = true) {
+  [data-theme^=dark] & {
     .tok-className, .tok-labelName, .tok-typeName { color: #f4bd7b; }
     .tok-propertyName { color: #90c7ff; }
     .tok-string, .tok-number, .tok-literal, .tok-atom { color: #77d6b9; }
